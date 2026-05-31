@@ -1,0 +1,53 @@
+#!/bin/csh
+#++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#  nuconly.scr
+#  ------------
+#  Shell script for running nucplot.  
+#  Roman Laskowski June 1997
+#  
+#++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#
+# Check that at least one parameter has been entered
+if ($#argv < 1) then
+  echo ' '
+  echo '*** ERROR. Correct usage is:'
+  echo ' '
+  echo 'nuconly  filename'
+  echo ' '
+  echo '     where:-   filename = name of the PDB file'
+  echo ' '
+  echo 'For example:-'
+  echo ' '
+  echo '              nucplot  /data/pdb/p1lat.pdb '
+  echo ' '
+else
+  echo ' '
+  echo ' '
+  set filename = $1
+  echo 'Coordinates file:   [' $filename ']'
+  echo ' '
+#
+#if default parameter file doesn't exist, create it 
+#
+  if (-e nucplot.par) then
+  else
+    cp $nucdir/nucplot.par .
+  endif	
+
+if (-e $filename) then
+    #---------------#
+    # N U C P L O T #
+    #---------------#
+    echo 'Running nucplot ...'
+    echo ' '
+    $nucdir/nucplot $filename
+    echo ' '
+    echo '..................................................................'
+else
+    echo 'File not found: '$filename
+   
+endif
+endif
+
+
+

@@ -1,0 +1,90 @@
+#!/bin/csh
+#++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#  nucplot.scr
+#  ------------
+#  Shell script for running nucplot.  
+#  Roman Laskowski June 1997
+#
+#++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#
+# Check that 1 or more parameters have been entered
+if ($#argv < 1) then
+  echo ' '
+  echo '*** ERROR. Correct usage is:'
+  echo ' '
+  echo 'nucplot  filename'
+  echo ' '
+  echo '     where:-   filename = name of the PDB file'
+  echo ' '
+  echo 'For example:-'
+  echo ' '
+  echo '              nucplot  /data/pdb/p1lat.pdb'
+  echo ' '
+else
+  echo ' '
+  echo ' '
+  set filename = $1
+  echo 'Coordinates file:   [' $filename ']'
+  echo ' '
+#
+# If default parameter file doesn't exist, create it 
+#
+  if (-e nucplot.par) then
+  else
+    cp $nucdir/nucplot.par .
+  endif
+
+# Set the name of the Het Groups Dictionary (available from the PDB at
+# http://pdb.rutgers.edu/public-component-erf.cif)
+set hetdic = $nucdir'/components.cif'
+
+# If the pdb file exists, then do the business
+#
+if (-e $filename) then
+
+    # Run HBPLUS
+
+    # If the Het Group Dictionary is present, the run HBADD to generate
+    # the input hbplus.rc file defining the PDB file's Het groups in
+    # HBPLUS format
+    #-----------#
+    # H B A D D #
+    #-----------#
+    if (-e $hetdic) then
+        echo 'Running hbadd: '
+        echo ' '
+        $nucdir/hbadd $filename $hetdic >! hbadd.log
+        grep "\*\*\*" hbadd.log
+        echo ' '
+        echo '.................................................................'
+    endif
+
+    #-------------#
+    # H B P L U S #
+    #-------------#
+    echo 'Running hbplus: '
+    echo ' '
+    if (-e hbplus.rc) then
+      $hbdir/hbplus -f hbplus.rc -h 2.9 -d 3.9 -N  $filename >! nb2.log
+      $hbdir/hbplus -f hbplus.rc -h 2.7 -d 3.35    $filename >! hb2.log
+    else
+      $hbdir/hbplus -h 2.9 -d 3.9 -N  $filename >! nb2.log
+      $hbdir/hbplus -h 2.7 -d 3.35    $filename >! hb2.log
+    endif
+    grep -i error nb2.log
+    grep -i error hb2.log
+    echo ' '
+    echo '.................................................................'
+
+    #---------------#
+    # N U C P L O T #
+    #---------------#
+    $nucdir/nucplot $filename
+    echo ' '
+    echo '..................................................................'
+else
+    echo 'File not found: '$filename
+   
+endif
+endif
+
