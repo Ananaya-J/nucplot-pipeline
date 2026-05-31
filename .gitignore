@@ -1,0 +1,37 @@
+# Compiled binaries
+bin/
+src/hbplus/*.o
+src/hbplus/hbplus
+src/nucplot/nucplot
+src/nucplot/hbadd
+
+# Results (generated output)
+results/
+
+# Intermediate HBPLUS files
+*.hb2
+*.nb2
+hbdebug.dat
+hbadd.log
+hb2.log
+nb2.log
+nucplot.log
+
+# PostScript (keep PDFs, ignore raw PS)
+nucplot.ps
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Excel outputs
+contacts.xlsx
+all_contacts.xlsx
+NUCPLOT_Contacts_All.xlsx
+
+# OS
+.DS_Store
+Thumbs.db
